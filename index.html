@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Alert - Controller</title>
+    <meta name="description" content="Manage child alert settings, switch active state and set timers.">
+    <link rel="icon" type="image/png" href="assets/img/duck.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <link rel="apple-touch-icon" href="assets/img/duck.png">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <header>
+            <div class="logo">
+                <img src="assets/img/duck.png" alt="Duck Logo" class="header-logo">
+                <h1>Child Alert</h1>
+            </div>
+            <p class="subtitle">System Control Center</p>
+        </header>
+
+        <main>
+            <div class="card glass">
+                <section class="control-section">
+                    <div class="section-header">
+                        <h2>System Status</h2>
+                        <div class="status-indicator" id="connectionStatus">
+                            <span class="dot"></span>
+                            <span class="text">Connecting...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="switch-container">
+                        <div class="label-group">
+                            <span class="main-label">Active Protection</span>
+                            <span class="description">Toggle safety monitoring on or off</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="activeSwitch">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </section>
+
+                <div class="divider"></div>
+
+                <section class="media-section">
+                    <div class="section-header">
+                        <h2>Content Type</h2>
+                    </div>
+                    <div class="media-selector">
+                        <label class="radio-card">
+                            <input type="radio" name="mediaType" value="image" checked id="typeImage">
+                            <div class="radio-content">
+                                <span class="icon">🖼️</span>
+                                <span class="label">Image</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="mediaType" value="video" id="typeVideo">
+                            <div class="radio-content">
+                                <span class="icon">🎥</span>
+                                <span class="label">Video</span>
+                            </div>
+                        </label>
+                    </div>
+                </section>
+
+                <div class="divider"></div>
+
+                <section class="action-section">
+                    <div class="section-header">
+                        <h2>Quick Actions</h2>
+                    </div>
+                    <button id="callKDMButton" class="action-button kdm-button">
+                        <span class="icon">🔔</span>
+                        <span class="btn-text">Kirim Panggilan KDM</span>
+                    </button>
+                    <p id="callFeedback" class="feedback"></p>
+                </section>
+
+                <div class="divider"></div>
+
+                <section class="timer-section">
+                    <div class="section-header">
+                        <h2>Safety Timer</h2>
+                    </div>
+
+                    <div class="timer-inputs">
+                        <div class="input-group">
+                            <label for="timerValue">Duration</label>
+                            <input type="number" id="timerValue" min="1" value="1" placeholder="Val">
+                        </div>
+                        <div class="input-group">
+                            <label for="timerType">Unit</label>
+                            <select id="timerType">
+                                <option value="minutes">Minutes</option>
+                                <option value="hours">Hours</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button id="updateButton" class="primary-button">
+                        <span class="btn-text">Update Settings</span>
+                        <div id="loader" class="loader hidden"></div>
+                    </button>
+                    
+                    <p id="feedbackMessage" class="feedback"></p>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Child Alert Web. Built for Safety.</p>
+        </footer>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module" src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').then(registration => {
+                    console.log('SW registered: ', registration);
+                }).catch(registrationError => {
+                    console.log('SW registration failed: ', registrationError);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
