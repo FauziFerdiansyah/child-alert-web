@@ -13,7 +13,10 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 
+// DOM Elements
 const activeSwitch = document.getElementById('activeSwitch');
+const faceSafetySwitch = document.getElementById('faceSafetySwitch');
+const lowBatterySwitch = document.getElementById('lowBatterySwitch');
 const timerValue = document.getElementById('timerValue');
 const timerType = document.getElementById('timerType');
 const typeImage = document.getElementById('typeImage');
@@ -21,15 +24,16 @@ const typeVideo = document.getElementById('typeVideo');
 const feedbackMessage = document.getElementById('feedbackMessage');
 const connectionStatus = document.getElementById('connectionStatus');
 
-// New elements for KDM Call
+// Quick Actions Buttons
 const callKDMButton = document.getElementById('callKDMButton');
 const callFeedback = document.getElementById('callFeedback');
 
 const configRef = ref(db, '/');
 
+// 1. Sync FROM Firebase
 onValue(configRef, (snapshot) => {
     const data = snapshot.val();
-    console.log("🔥 Data Root Firebase:", data);
+    console.log("🔥 Data Update:", data);
 
     if (data) {
         connectionStatus.classList.add('online');
@@ -38,6 +42,16 @@ onValue(configRef, (snapshot) => {
         if (data.switch) {
             activeSwitch.checked = data.switch.active === true;
         }
+
+        if (data.settings) {
+            if (data.settings.faceSafety) {
+                faceSafetySwitch.checked = data.settings.faceSafety.enabled === true;
+            }
+            if (data.settings.lowBattery) {
+                lowBatterySwitch.checked = data.settings.lowBattery.enabled === true;
+            }
+        }
+
         if (data.media) {
             if (data.media.type === 'video') {
                 typeVideo.checked = true;
@@ -45,6 +59,7 @@ onValue(configRef, (snapshot) => {
                 typeImage.checked = true;
             }
         }
+
         if (data.timer) {
             timerValue.value = data.timer.value || 1;
             timerType.value = data.timer.type || 'minutes';
@@ -52,6 +67,7 @@ onValue(configRef, (snapshot) => {
     }
 });
 
+// 2. Save TO Firebase
 const saveData = async () => {
     feedbackMessage.textContent = 'Menyimpan...';
     
@@ -65,12 +81,20 @@ const saveData = async () => {
         "timer": {
             "type": timerType.value,
             "value": parseInt(timerValue.value, 10) || 1
+        },
+        "settings": {
+            "faceSafety": {
+                "enabled": faceSafetySwitch.checked
+            },
+            "lowBattery": {
+                "enabled": lowBatterySwitch.checked
+            }
         }
     };
 
     try {
         await update(configRef, updates);
-        feedbackMessage.textContent = 'Tersimpan ke Root!';
+        feedbackMessage.textContent = 'Semua perubahan disimpan';
         feedbackMessage.className = 'feedback success';
         setTimeout(() => feedbackMessage.textContent = '', 2000);
     } catch (error) {
@@ -80,11 +104,10 @@ const saveData = async () => {
     }
 };
 
-// Function to send KDM Call (Signal to Android)
+// 3. Send Signal (KDM Call / Action)
 const sendKDMCall = async () => {
     callKDMButton.disabled = true;
-    callFeedback.textContent = 'Mengirim panggilan...';
-    callFeedback.className = 'feedback';
+    callFeedback.textContent = 'Mengirim panggilan KDM...';
 
     const callData = {
         "call": {
@@ -95,34 +118,29 @@ const sendKDMCall = async () => {
     };
 
     try {
-        // We update the root with a new 'call' object
-        // The Android app should listen to the '/call' node
         await update(configRef, callData);
-        
         callFeedback.textContent = 'Panggilan KDM terkirim!';
         callFeedback.className = 'feedback success';
-        
-        // Haptic feedback if available
         if (navigator.vibrate) navigator.vibrate(100);
-
         setTimeout(() => {
             callFeedback.textContent = '';
             callKDMButton.disabled = false;
         }, 3000);
     } catch (error) {
-        console.error("Gagal mengirim panggilan:", error);
-        callFeedback.textContent = 'Gagal mengirim panggilan!';
+        console.error("Gagal kirim panggilan:", error);
+        callFeedback.textContent = 'Gagal mengirim!';
         callFeedback.className = 'feedback error';
         callKDMButton.disabled = false;
     }
 };
 
+// Event Listeners
 activeSwitch.addEventListener('change', saveData);
+faceSafetySwitch.addEventListener('change', saveData);
+lowBatterySwitch.addEventListener('change', saveData);
 timerValue.addEventListener('change', saveData);
 timerType.addEventListener('change', saveData);
 typeImage.addEventListener('change', saveData);
 typeVideo.addEventListener('change', saveData);
 document.getElementById('updateButton').addEventListener('click', saveData);
-
-// KDM Call Listener
 callKDMButton.addEventListener('click', sendKDMCall);

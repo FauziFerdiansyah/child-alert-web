@@ -11,6 +11,9 @@
     --radius: 12px;
 }
 
+.mt-20 { margin-top: 20px; }
+.mt-12 { margin-top: 12px; }
+
 * {
     margin: 0;
     padding: 0;
@@ -385,6 +388,12 @@ footer {
 
 .kdm-button {
     background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: white;
+    border: none;
+}
+
+.battery-button {
+    background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
     color: white;
     border: none;
 }

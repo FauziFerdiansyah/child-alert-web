@@ -29,7 +29,7 @@
             <div class="card glass">
                 <section class="control-section">
                     <div class="section-header">
-                        <h2>System Status</h2>
+                        <h2>System Control</h2>
                         <div class="status-indicator" id="connectionStatus">
                             <span class="dot"></span>
                             <span class="text">Connecting...</span>
@@ -43,6 +43,28 @@
                         </div>
                         <label class="switch">
                             <input type="checkbox" id="activeSwitch">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div class="switch-container mt-20">
+                        <div class="label-group">
+                            <span class="main-label">Face Safety</span>
+                            <span class="description">Enable facial protection mode</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="faceSafetySwitch">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+
+                    <div class="switch-container mt-20">
+                        <div class="label-group">
+                            <span class="main-label">Low Battery</span>
+                            <span class="description">Alert when battery is low</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="lowBatterySwitch">
                             <span class="slider round"></span>
                         </label>
                     </div>
