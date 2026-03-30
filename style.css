@@ -323,6 +323,13 @@ footer {
     margin-top: 12px;
 }
 
+.face-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
 .radio-card {
     position: relative;
     cursor: pointer;

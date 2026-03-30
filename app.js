@@ -21,6 +21,9 @@ const timerValue = document.getElementById('timerValue');
 const timerType = document.getElementById('timerType');
 const typeImage = document.getElementById('typeImage');
 const typeVideo = document.getElementById('typeVideo');
+const faceGhost = document.getElementById('faceGhost');
+const faceMonkey = document.getElementById('faceMonkey');
+const faceBlank = document.getElementById('faceBlank');
 const feedbackMessage = document.getElementById('feedbackMessage');
 const connectionStatus = document.getElementById('connectionStatus');
 
@@ -60,6 +63,16 @@ onValue(configRef, (snapshot) => {
             }
         }
 
+        if (data.type_face) {
+            if (data.type_face === 'ghost') {
+                faceGhost.checked = true;
+            } else if (data.type_face === 'monkey') {
+                faceMonkey.checked = true;
+            } else {
+                faceBlank.checked = true;
+            }
+        }
+
         if (data.timer) {
             timerValue.value = data.timer.value || 1;
             timerType.value = data.timer.type || 'minutes';
@@ -89,7 +102,8 @@ const saveData = async () => {
             "lowBattery": {
                 "enabled": lowBatterySwitch.checked
             }
-        }
+        },
+        "type_face": faceGhost.checked ? 'ghost' : (faceMonkey.checked ? 'monkey' : 'blank')
     };
 
     try {
@@ -142,5 +156,8 @@ timerValue.addEventListener('change', saveData);
 timerType.addEventListener('change', saveData);
 typeImage.addEventListener('change', saveData);
 typeVideo.addEventListener('change', saveData);
+faceGhost.addEventListener('change', saveData);
+faceMonkey.addEventListener('change', saveData);
+faceBlank.addEventListener('change', saveData);
 document.getElementById('updateButton').addEventListener('click', saveData);
 callKDMButton.addEventListener('click', sendKDMCall);
