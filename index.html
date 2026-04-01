@@ -7,7 +7,7 @@
     <meta name="description" content="Manage child alert settings, switch active state and set timers.">
     <link rel="icon" type="image/png" href="assets/img/duck.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#6366f1">
+    <meta name="theme-color" content="#e0e7ff">
     <link rel="apple-touch-icon" href="assets/img/duck.png">
     <link rel="stylesheet" href="style.css">
     <!-- Google Fonts -->
@@ -29,7 +29,7 @@
             <div class="card glass">
                 <section class="control-section">
                     <div class="section-header">
-                        <h2>System Control</h2>
+                        <h2>System Settings</h2>
                         <div class="status-indicator" id="connectionStatus">
                             <span class="dot"></span>
                             <span class="text">Connecting...</span>
@@ -37,17 +37,6 @@
                     </div>
                     
                     <div class="switch-container">
-                        <div class="label-group">
-                            <span class="main-label">Active Protection</span>
-                            <span class="description">Toggle safety monitoring on or off</span>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="activeSwitch">
-                            <span class="slider round"></span>
-                        </label>
-                    </div>
-
-                    <div class="switch-container mt-20">
                         <div class="label-group">
                             <span class="main-label">Face Safety</span>
                             <span class="description">Enable facial protection mode</span>
@@ -70,29 +59,7 @@
                     </div>
                 </section>
 
-                <div class="divider"></div>
 
-                <section class="media-section">
-                    <div class="section-header">
-                        <h2>Content Type</h2>
-                    </div>
-                    <div class="media-selector">
-                        <label class="radio-card">
-                            <input type="radio" name="mediaType" value="image" checked id="typeImage">
-                            <div class="radio-content">
-                                <span class="icon">🖼️</span>
-                                <span class="label">Image</span>
-                            </div>
-                        </label>
-                        <label class="radio-card">
-                            <input type="radio" name="mediaType" value="video" id="typeVideo">
-                            <div class="radio-content">
-                                <span class="icon">🎥</span>
-                                <span class="label">Video</span>
-                            </div>
-                        </label>
-                    </div>
-                </section>
 
                 <div class="divider"></div>
 
@@ -142,7 +109,18 @@
 
                 <section class="timer-section">
                     <div class="section-header">
-                        <h2>Safety Timer</h2>
+                        <h2>Safety Timer & Media</h2>
+                    </div>
+
+                    <div class="switch-container mb-20">
+                        <div class="label-group">
+                            <span class="main-label">Active Timer</span>
+                            <span class="description">Start or stop the protection timer</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="activeSwitch">
+                            <span class="slider round"></span>
+                        </label>
                     </div>
 
                     <div class="timer-inputs">
@@ -158,9 +136,33 @@
                             </select>
                         </div>
                     </div>
+
+                    <div class="divider-small"></div>
+
+                    <div class="label-group mb-12">
+                        <span class="main-label">Content Type</span>
+                        <span class="description">Media to display during protection</span>
+                    </div>
                     
-                    <button id="updateButton" class="primary-button">
-                        <span class="btn-text">Update Settings</span>
+                    <div class="media-selector">
+                        <label class="radio-card">
+                            <input type="radio" name="mediaType" value="image" checked id="typeImage">
+                            <div class="radio-content">
+                                <span class="icon">🖼️</span>
+                                <span class="label">Image</span>
+                            </div>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="mediaType" value="video" id="typeVideo">
+                            <div class="radio-content">
+                                <span class="icon">🎥</span>
+                                <span class="label">Video</span>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <button id="updateButton" class="primary-button mt-24">
+                        <span class="btn-text">Update Timer Settings</span>
                         <div id="loader" class="loader hidden"></div>
                     </button>
                     

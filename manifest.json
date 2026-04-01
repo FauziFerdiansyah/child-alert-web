@@ -4,8 +4,8 @@
   "description": "Progressive Web App to manage child safety alerts and timer settings.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#6366f1",
+  "background_color": "#e0e7ff",
+  "theme_color": "#e0e7ff",
   "orientation": "portrait-primary",
   "icons": [
     {

@@ -42,8 +42,17 @@ onValue(configRef, (snapshot) => {
         connectionStatus.classList.add('online');
         connectionStatus.querySelector('.text').textContent = 'Connected';
 
-        if (data.switch) {
-            activeSwitch.checked = data.switch.active === true;
+        if (data.timer) {
+            activeSwitch.checked = data.timer.active === true;
+            
+            if (data.timer.media === 'video') {
+                typeVideo.checked = true;
+            } else {
+                typeImage.checked = true;
+            }
+
+            timerValue.value = data.timer.value || 1;
+            timerType.value = data.timer.type || 'minutes';
         }
 
         if (data.settings) {
@@ -52,14 +61,6 @@ onValue(configRef, (snapshot) => {
             }
             if (data.settings.lowBattery) {
                 lowBatterySwitch.checked = data.settings.lowBattery.enabled === true;
-            }
-        }
-
-        if (data.media) {
-            if (data.media.type === 'video') {
-                typeVideo.checked = true;
-            } else {
-                typeImage.checked = true;
             }
         }
 
@@ -72,11 +73,6 @@ onValue(configRef, (snapshot) => {
                 faceBlank.checked = true;
             }
         }
-
-        if (data.timer) {
-            timerValue.value = data.timer.value || 1;
-            timerType.value = data.timer.type || 'minutes';
-        }
     }
 });
 
@@ -85,13 +81,9 @@ const saveData = async () => {
     feedbackMessage.textContent = 'Menyimpan...';
     
     const updates = {
-        "switch": {
-            "active": activeSwitch.checked
-        },
-        "media": {
-            "type": typeVideo.checked ? 'video' : 'image'
-        },
         "timer": {
+            "active": activeSwitch.checked,
+            "media": typeVideo.checked ? 'video' : 'image',
             "type": timerType.value,
             "value": parseInt(timerValue.value, 10) || 1
         },
@@ -103,7 +95,10 @@ const saveData = async () => {
                 "enabled": lowBatterySwitch.checked
             }
         },
-        "type_face": faceGhost.checked ? 'ghost' : (faceMonkey.checked ? 'monkey' : 'blank')
+        "type_face": faceGhost.checked ? 'ghost' : (faceMonkey.checked ? 'monkey' : 'blank'),
+        // Clear old structure if it exists
+        "switch": null,
+        "media": null
     };
 
     try {
